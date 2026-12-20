@@ -1,0 +1,1 @@
+import mlx.core as mx; print("MLX ready:", mx.__version__)
