@@ -1,5 +1,4 @@
 import mlx.core as mx
-
 class BudgetedKVCache:
     def __init__(self,max_budget,sink_size=4):
         self.sink_size=sink_size
@@ -29,4 +28,22 @@ class BudgetedKVCache:
                         
 
         return (self.keys,self.values)
+    @property
+    def state(self):
+        return(self.keys,self.values)
+    @state.setter
+    def state(self,v):
+        self.keys,self.values=v
+            
+
+def make_budgeted_cache(model,max_budget=1024,sink_size=4):
+    num_layers=len(model.layers)
+    caches=[]
+    for _ in range(0,num_layers):
+        bkvcache=BudgetedKVCache(max_budget=max_budget, sink_size=sink_size)
+        caches.append(bkvcache)
+    return caches
     
+
+
+
